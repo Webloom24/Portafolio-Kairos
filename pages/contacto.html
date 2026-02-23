@@ -1,0 +1,940 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Únete a la lista de espera de KAIROS. Regístrate para el lanzamiento y obtén beneficios exclusivos como primer estudiante."
+    />
+    <title>Contacto y Lista de Espera – KAIROS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../assets/css/styles.css" />
+    <link rel="stylesheet" href="../assets/css/responsive.css" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+    <style>
+      /* ---- Contact layout ---- */
+      .contact-section {
+        padding: var(--space-16) 0 var(--space-20);
+        background: var(--color-white);
+      }
+      .contact-layout {
+        display: grid;
+        grid-template-columns: 1fr 520px;
+        gap: var(--space-12);
+        align-items: start;
+      }
+
+      /* Left column – info */
+      .contact-info {
+      }
+      .contact-info-label {
+        font-family: var(--font-heading);
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--color-orange);
+        margin-bottom: var(--space-3);
+      }
+      .contact-info-title {
+        font-family: var(--font-heading);
+        font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+        font-weight: 900;
+        color: var(--color-black);
+        line-height: 1.15;
+        margin-bottom: var(--space-5);
+      }
+      .contact-info-desc {
+        color: var(--color-gray);
+        line-height: 1.8;
+        margin-bottom: var(--space-8);
+        max-width: 480px;
+      }
+
+      /* Benefits list */
+      .benefits-list {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-4);
+        margin-bottom: var(--space-10);
+      }
+      .benefit-item {
+        display: flex;
+        align-items: flex-start;
+        gap: var(--space-4);
+      }
+      .benefit-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: var(--radius-lg);
+        background: var(--color-black);
+        color: var(--color-orange);
+        font-size: 1.25rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .benefit-body {
+      }
+      .benefit-title {
+        font-family: var(--font-heading);
+        font-size: 0.9rem;
+        font-weight: 800;
+        color: var(--color-black);
+        margin-bottom: 3px;
+      }
+      .benefit-text {
+        font-size: 0.85rem;
+        color: var(--color-gray);
+        line-height: 1.6;
+      }
+
+      /* Contact cards */
+      .contact-cards {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-3);
+      }
+      .contact-card {
+        display: flex;
+        align-items: center;
+        gap: var(--space-4);
+        padding: var(--space-4) var(--space-5);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-xl);
+        text-decoration: none;
+        transition:
+          border-color 0.2s,
+          box-shadow 0.2s;
+      }
+      .contact-card:hover {
+        border-color: var(--color-orange);
+        box-shadow: var(--shadow-md);
+      }
+      .contact-card-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: var(--radius-lg);
+        background: var(--color-gray-light);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        color: var(--color-black);
+      }
+      .contact-card-body {
+      }
+      .contact-card-label {
+        font-size: 0.72rem;
+        color: var(--color-gray);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        font-family: var(--font-heading);
+        font-weight: 600;
+      }
+      .contact-card-value {
+        font-family: var(--font-heading);
+        font-size: 0.9rem;
+        font-weight: 700;
+        color: var(--color-black);
+      }
+
+      /* Right column – form */
+      .lead-form-card {
+        background: var(--color-black);
+        border-radius: var(--radius-2xl);
+        padding: var(--space-10);
+        position: sticky;
+        top: calc(var(--header-height) + var(--space-6));
+      }
+      .lead-form-header {
+        margin-bottom: var(--space-7);
+      }
+      .lead-form-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-2);
+        background: rgba(255, 107, 53, 0.15);
+        border: 1px solid rgba(255, 107, 53, 0.3);
+        color: var(--color-orange);
+        font-family: var(--font-heading);
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        padding: 6px 14px;
+        border-radius: var(--radius-full);
+        margin-bottom: var(--space-4);
+      }
+      .lead-form-title {
+        font-family: var(--font-heading);
+        font-size: 1.5rem;
+        font-weight: 900;
+        color: var(--color-white);
+        line-height: 1.2;
+        margin-bottom: var(--space-2);
+      }
+      .lead-form-subtitle {
+        font-size: 0.88rem;
+        color: rgba(255, 255, 255, 0.5);
+        line-height: 1.6;
+      }
+
+      /* Form fields */
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-4);
+      }
+      .form-group {
+        margin-bottom: var(--space-4);
+      }
+      .form-group label {
+        display: block;
+        font-family: var(--font-heading);
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: rgba(255, 255, 255, 0.55);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        margin-bottom: var(--space-2);
+      }
+      .form-group .form-control {
+        width: 100%;
+        padding: 12px 16px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1.5px solid rgba(255, 255, 255, 0.1);
+        border-radius: var(--radius-lg);
+        color: var(--color-white);
+        font-family: var(--font-body);
+        font-size: 0.9rem;
+        transition:
+          border-color 0.2s,
+          background 0.2s;
+        box-sizing: border-box;
+      }
+      .form-group .form-control::placeholder {
+        color: rgba(255, 255, 255, 0.25);
+      }
+      .form-group .form-control:focus {
+        outline: none;
+        border-color: var(--color-orange);
+        background: rgba(255, 107, 53, 0.05);
+      }
+      .form-group .form-control.error {
+        border-color: #ef4444;
+      }
+      select.form-control option {
+        background: #1a1a1a;
+        color: var(--color-white);
+      }
+      textarea.form-control {
+        resize: vertical;
+        min-height: 90px;
+      }
+
+      /* Checkbox */
+      .checkbox-group {
+        display: flex;
+        align-items: flex-start;
+        gap: var(--space-3);
+        margin-bottom: var(--space-6);
+      }
+      .checkbox-group input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+        border-radius: 4px;
+        accent-color: var(--color-orange);
+        flex-shrink: 0;
+        margin-top: 2px;
+        cursor: pointer;
+      }
+      .checkbox-group label {
+        font-size: 0.85rem;
+        color: rgba(255, 255, 255, 0.6);
+        line-height: 1.5;
+        cursor: pointer;
+      }
+      .checkbox-group label strong {
+        color: var(--color-white);
+      }
+
+      /* Submit */
+      .btn-submit-lead {
+        width: 100%;
+        background: var(--color-orange);
+        color: var(--color-white);
+        font-family: var(--font-heading);
+        font-size: 0.9rem;
+        font-weight: 700;
+        padding: 16px;
+        border: none;
+        border-radius: var(--radius-full);
+        cursor: pointer;
+        transition: opacity 0.2s;
+      }
+      .btn-submit-lead:hover {
+        opacity: 0.88;
+      }
+      .form-note {
+        text-align: center;
+        font-size: 0.78rem;
+        color: rgba(255, 255, 255, 0.3);
+        margin-top: var(--space-3);
+      }
+      .form-error-msg {
+        font-size: 0.8rem;
+        color: #ef4444;
+        margin-top: var(--space-1);
+        display: none;
+      }
+      .form-error-msg.visible {
+        display: block;
+      }
+
+      /* Responsive */
+      @media (max-width: 1023px) {
+        .contact-layout {
+          grid-template-columns: 1fr;
+        }
+        .lead-form-card {
+          position: static;
+        }
+        .form-row {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 767px) {
+        .contact-info-desc {
+          max-width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- HEADER -->
+    <header class="site-header" id="site-header">
+      <div class="header-inner container">
+        <a href="../index.html" class="site-logo"
+          ><img
+            src="../assets/images/logo/kairos-logo.webp"
+            alt="KAIROS"
+            style="height: 38px; width: auto"
+        /></a>
+        <nav class="primary-nav" aria-label="Navegación principal">
+          <ul class="nav-list" role="list">
+            <li>
+              <a href="../index.html" class="nav-link" data-page="inicio"
+                >Inicio</a
+              >
+            </li>
+            <li>
+              <a href="nosotros.html" class="nav-link" data-page="nosotros"
+                >Nosotros</a
+              >
+            </li>
+            <li>
+              <a href="programas.html" class="nav-link" data-page="programas"
+                >Programas</a
+              >
+            </li>
+            <li>
+              <a
+                href="contacto.html"
+                class="nav-link active"
+                data-page="contacto"
+                >Contacto</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <a href="contacto.html" class="btn btn--primary nav-cta"
+          >Lista de espera</a
+        >
+        <button
+          class="mobile-toggle"
+          aria-label="Abrir menú"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <span class="hamburger-line"></span
+          ><span class="hamburger-line"></span
+          ><span class="hamburger-line"></span>
+        </button>
+      </div>
+    </header>
+
+    <div class="drawer-overlay" id="drawer-overlay" aria-hidden="true"></div>
+    <nav
+      class="mobile-drawer"
+      id="mobile-drawer"
+      aria-label="Menú móvil"
+      aria-hidden="true"
+    >
+      <div class="drawer-header">
+        <a href="../index.html" class="site-logo"
+          ><img
+            src="../assets/images/logo/kairos-logo.webp"
+            alt="KAIROS"
+            style="height: 38px; width: auto"
+        /></a>
+        <button class="drawer-close" aria-label="Cerrar menú">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 16 16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+          >
+            <line x1="2" y1="2" x2="14" y2="14" />
+            <line x1="14" y1="2" x2="2" y2="14" />
+          </svg>
+        </button>
+      </div>
+      <ul class="drawer-nav" role="list">
+        <li>
+          <a href="../index.html" class="drawer-link" data-page="inicio">Inicio</a>
+        </li>
+        <li>
+          <a href="nosotros.html" class="drawer-link" data-page="nosotros"
+            >Nosotros</a
+          >
+        </li>
+        <li>
+          <a href="programas.html" class="drawer-link" data-page="programas"
+            >Programas</a
+          >
+        </li>
+        <li>
+          <a href="contacto.html" class="drawer-link" data-page="contacto"
+            >Contacto</a
+          >
+        </li>
+      </ul>
+      <div class="drawer-footer">
+        <a href="contacto.html" class="btn btn--primary"
+          >Únete a la lista de espera</a
+        >
+      </div>
+    </nav>
+
+    <!-- PAGE HERO -->
+    <section class="page-hero">
+      <div class="container">
+        <div class="page-hero-content">
+          <p class="page-hero-label">Pre-lanzamiento</p>
+          <h1 class="page-hero-title">Únete a la<br />lista de espera</h1>
+          <p class="page-hero-subtitle">
+            KAIROS abre sus puertas en 2027. Regístrate ahora, sé de los
+            primeros y obtén beneficios exclusivos que no estarán disponibles
+            después del lanzamiento.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="contact-section">
+      <div class="container">
+        <div class="contact-layout">
+          <!-- Left: info + benefits -->
+          <div class="contact-info fade-up">
+            <p class="contact-info-label">¿Por qué registrarse ahora?</p>
+            <h2 class="contact-info-title">
+              Beneficios exclusivos<br />para los primeros
+            </h2>
+            <p class="contact-info-desc">
+              Las personas que se unan a la lista de espera antes del
+              lanzamiento tendrán acceso a condiciones que no estarán
+              disponibles después. Esto no es un truco de marketing: es nuestra
+              forma de agradecer a quienes apuestan por KAIROS desde el primer
+              momento.
+            </p>
+
+            <div class="benefits-list">
+              <div class="benefit-item">
+                <div class="benefit-icon">🎁</div>
+                <div class="benefit-body">
+                  <div class="benefit-title">
+                    20% de descuento en tu primer mes
+                  </div>
+                  <div class="benefit-text">
+                    Exclusivo para lista de espera. No aplica después del
+                    lanzamiento público.
+                  </div>
+                </div>
+              </div>
+              <div class="benefit-item">
+                <div class="benefit-icon">⚡</div>
+                <div class="benefit-body">
+                  <div class="benefit-title">Acceso prioritario a cupos</div>
+                  <div class="benefit-text">
+                    Los grupos son pequeños (máx. 12 personas). Los de la lista
+                    eligen primero su horario y programa.
+                  </div>
+                </div>
+              </div>
+              <div class="benefit-item">
+                <div class="benefit-icon">📋</div>
+                <div class="benefit-body">
+                  <div class="benefit-title">
+                    Sesión de orientación gratuita
+                  </div>
+                  <div class="benefit-text">
+                    Una sesión 1:1 con un instructor para definir qué programa
+                    es ideal para ti y tus objetivos.
+                  </div>
+                </div>
+              </div>
+              <div class="benefit-item">
+                <div class="benefit-icon">📢</div>
+                <div class="benefit-body">
+                  <div class="benefit-title">Actualizaciones del proceso</div>
+                  <div class="benefit-text">
+                    Te mantenemos informado del avance del proyecto:
+                    instalaciones, instructores, fechas exactas.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-cards">
+              <a href="mailto:info@kairos.com.co" class="contact-card">
+                <div class="contact-card-icon">
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path
+                      d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
+                    />
+                    <polyline points="22,6 12,13 2,6" />
+                  </svg>
+                </div>
+                <div class="contact-card-body">
+                  <div class="contact-card-label">Correo electrónico</div>
+                  <div class="contact-card-value">info@kairos.com.co</div>
+                </div>
+              </a>
+              <a href="tel:+576012345678" class="contact-card">
+                <div class="contact-card-icon">
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path
+                      d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.97a16 16 0 0 0 6.12 6.12l1.27-.87a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"
+                    />
+                  </svg>
+                </div>
+                <div class="contact-card-body">
+                  <div class="contact-card-label">Teléfono / WhatsApp</div>
+                  <div class="contact-card-value">+57 (601) 234-5678</div>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right: lead gen form -->
+          <div class="fade-up">
+            <div class="lead-form-card">
+              <div class="lead-form-header">
+                <span class="lead-form-badge">
+                  <span
+                    style="
+                      width: 6px;
+                      height: 6px;
+                      border-radius: 50%;
+                      background: var(--color-orange);
+                      display: inline-block;
+                    "
+                  ></span>
+                  Lista de espera abierta
+                </span>
+                <h2 class="lead-form-title">
+                  Regístrate para<br />el lanzamiento
+                </h2>
+                <p class="lead-form-subtitle">
+                  Completa el formulario y te contactamos con todos los detalles
+                  antes de que abramos al público.
+                </p>
+              </div>
+
+              <form id="leadForm" novalidate>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="lead-nombre">Nombre *</label>
+                    <input
+                      type="text"
+                      id="lead-nombre"
+                      name="nombre"
+                      class="form-control"
+                      placeholder="Tu nombre"
+                      required
+                    />
+                    <span class="form-error-msg" id="err-nombre"
+                      >Campo requerido</span
+                    >
+                  </div>
+                  <div class="form-group">
+                    <label for="lead-apellido">Apellido *</label>
+                    <input
+                      type="text"
+                      id="lead-apellido"
+                      name="apellido"
+                      class="form-control"
+                      placeholder="Tu apellido"
+                      required
+                    />
+                    <span class="form-error-msg" id="err-apellido"
+                      >Campo requerido</span
+                    >
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="lead-email">Correo electrónico *</label>
+                  <input
+                    type="email"
+                    id="lead-email"
+                    name="email"
+                    class="form-control"
+                    placeholder="tu@email.com"
+                    required
+                  />
+                  <span class="form-error-msg" id="err-email"
+                    >Ingresa un correo válido</span
+                  >
+                </div>
+
+                <div class="form-group">
+                  <label for="lead-telefono">Teléfono / WhatsApp</label>
+                  <input
+                    type="tel"
+                    id="lead-telefono"
+                    name="telefono"
+                    class="form-control"
+                    placeholder="+57 300 000 0000"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="lead-interes">¿Qué programa te interesa? *</label>
+                  <select
+                    id="lead-interes"
+                    name="interes"
+                    class="form-control"
+                    required
+                  >
+                    <option value="">Selecciona un programa</option>
+                    <option value="defensa">Defensa Personal</option>
+                    <option value="estres">Manejo del Estrés</option>
+                    <option value="acondicionamiento">
+                      Acondicionamiento Físico
+                    </option>
+                    <option value="autoconfianza">Autoconfianza</option>
+                    <option value="corporativo">
+                      Corporativo (para mi empresa)
+                    </option>
+                    <option value="todo">
+                      Todos · quiero explorar opciones
+                    </option>
+                  </select>
+                  <span class="form-error-msg" id="err-interes"
+                    >Selecciona una opción</span
+                  >
+                </div>
+
+                <div class="form-group">
+                  <label for="lead-mensaje">Mensaje (opcional)</label>
+                  <textarea
+                    id="lead-mensaje"
+                    name="mensaje"
+                    class="form-control"
+                    placeholder="Cuéntanos sobre tus objetivos, preguntas o cualquier cosa que quieras que sepamos antes de contactarte..."
+                  ></textarea>
+                </div>
+
+                <div class="checkbox-group">
+                  <input
+                    type="checkbox"
+                    id="notif-check"
+                    name="notificaciones"
+                    checked
+                  />
+                  <label for="notif-check">
+                    <strong
+                      >Quiero recibir notificaciones del lanzamiento</strong
+                    >
+                    — me avisas cuando abran inscripciones, cuándo serán las
+                    primeras clases y cualquier novedad relevante.
+                  </label>
+                </div>
+
+                <button type="submit" class="btn-submit-lead">
+                  Unirme a la lista de espera
+                </button>
+                <p class="form-note">
+                  Sin spam. Sin compromisos. Puedes cancelar cuando quieras.
+                </p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="../index.html" class="site-logo footer-logo"
+              ><img
+                src="../assets/images/logo/kairos-logo.webp"
+                alt="KAIROS"
+                style="height: 38px; width: auto"
+            /></a>
+            <p class="footer-tagline">
+              Entrena tu fuerza,<br />libera tu potencial.
+            </p>
+            <p class="footer-launch-note">
+              <span
+                style="
+                  display: inline-block;
+                  width: 8px;
+                  height: 8px;
+                  border-radius: 50%;
+                  background: var(--color-orange);
+                  margin-right: 6px;
+                  vertical-align: middle;
+                "
+              ></span
+              >Lanzamiento: 1er semestre 2027
+            </p>
+            <div class="footer-social">
+              <a href="#" class="social-link" aria-label="Instagram"
+                ><svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <rect x="2" y="2" width="20" height="20" rx="5" />
+                  <circle cx="12" cy="12" r="4" />
+                  <circle
+                    cx="17.5"
+                    cy="6.5"
+                    r="1"
+                    fill="currentColor"
+                    stroke="none"
+                  /></svg
+              ></a>
+              <a href="#" class="social-link" aria-label="Facebook"
+                ><svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path
+                    d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"
+                  /></svg
+              ></a>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h3 class="footer-col-title">Páginas</h3>
+            <ul class="footer-links">
+              <li><a href="../index.html">Inicio</a></li>
+              <li><a href="nosotros.html">Nosotros</a></li>
+              <li><a href="programas.html">Programas</a></li>
+              <li><a href="contacto.html">Contacto</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3 class="footer-col-title">Programas</h3>
+            <ul class="footer-links">
+              <li><a href="programas.html">Defensa Personal</a></li>
+              <li><a href="programas.html">Manejo del Estrés</a></li>
+              <li><a href="programas.html">Acondicionamiento</a></li>
+              <li><a href="programas.html">Autoconfianza</a></li>
+              <li><a href="programas.html">Corporativo</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3 class="footer-col-title">Contacto</h3>
+            <ul class="footer-links footer-contact-list">
+              <li>
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path
+                    d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
+                  />
+                  <polyline points="22,6 12,13 2,6" /></svg
+                ><a href="mailto:info@kairos.com.co">info@kairos.com.co</a>
+              </li>
+              <li>
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path
+                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.97a16 16 0 0 0 6.12 6.12l1.27-.87a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"
+                  /></svg
+                ><a href="tel:+576012345678">+57 (601) 234-5678</a>
+              </li>
+            </ul>
+            <div class="footer-newsletter">
+              <p class="footer-newsletter-label">
+                Notificaciones de lanzamiento
+              </p>
+              <form class="footer-newsletter-form" id="footerNL3" novalidate>
+                <input
+                  type="email"
+                  placeholder="tu@email.com"
+                  aria-label="Email newsletter"
+                  required
+                />
+                <button type="submit" aria-label="Suscribirse">→</button>
+              </form>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p class="footer-copy">
+            © 2026 KAIROS – Escuela de Defensa Personal y Bienestar. Todos los
+            derechos reservados.
+          </p>
+          <div class="footer-legal">
+            <a href="#">Política de privacidad</a
+            ><a href="#">Términos de uso</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="../assets/js/navigation.js"></script>
+    <script src="../assets/js/main.js"></script>
+    <script>
+      const form = document.getElementById("leadForm");
+
+      function setError(inputId, errId, show) {
+        const input = document.getElementById(inputId);
+        const err = document.getElementById(errId);
+        if (!input || !err) return;
+        input.classList.toggle("error", show);
+        err.classList.toggle("visible", show);
+      }
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        let valid = true;
+
+        const nombre = document.getElementById("lead-nombre").value.trim();
+        const apellido = document.getElementById("lead-apellido").value.trim();
+        const email = document.getElementById("lead-email").value.trim();
+        const interes = document.getElementById("lead-interes").value;
+
+        setError("lead-nombre", "err-nombre", !nombre);
+        if (!nombre) valid = false;
+
+        setError("lead-apellido", "err-apellido", !apellido);
+        if (!apellido) valid = false;
+
+        const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        setError("lead-email", "err-email", !emailOk);
+        if (!emailOk) valid = false;
+
+        setError("lead-interes", "err-interes", !interes);
+        if (!interes) valid = false;
+
+        if (!valid) return;
+
+        if (window.showToast)
+          window.showToast(
+            "¡Registrado! Te contactamos pronto con todos los detalles.",
+            "success",
+          );
+        form.reset();
+        // Clear error states after reset
+        ["lead-nombre", "lead-apellido", "lead-email", "lead-interes"].forEach(
+          (id) => {
+            const el = document.getElementById(id);
+            if (el) el.classList.remove("error");
+          },
+        );
+        ["err-nombre", "err-apellido", "err-email", "err-interes"].forEach(
+          (id) => {
+            const el = document.getElementById(id);
+            if (el) el.classList.remove("visible");
+          },
+        );
+      });
+
+      // Clear error on input
+      ["lead-nombre", "lead-apellido", "lead-email", "lead-interes"].forEach(
+        (id) => {
+          const el = document.getElementById(id);
+          if (el)
+            el.addEventListener("input", function () {
+              this.classList.remove("error");
+              const errEl = document.getElementById(
+                "err-" + id.replace("lead-", ""),
+              );
+              if (errEl) errEl.classList.remove("visible");
+            });
+        },
+      );
+
+      document
+        .getElementById("footerNL3")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          const email = this.querySelector('input[type="email"]').value.trim();
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            if (window.showToast) window.showToast("Correo inválido.", "error");
+            return;
+          }
+          if (window.showToast)
+            window.showToast(
+              "¡Suscrito! Te notificamos en el lanzamiento.",
+              "success",
+            );
+          this.reset();
+        });
+    </script>
+  </body>
+</html>

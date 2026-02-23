@@ -1,0 +1,822 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Conoce KAIROS – Escuela de Defensa Personal y Bienestar. Misión, visión, propuesta de valor y metodología para transformar vidas."
+    />
+    <title>Nosotros – KAIROS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../assets/css/styles.css" />
+    <link rel="stylesheet" href="../assets/css/responsive.css" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+    <style>
+      /* ---- Mission / Vision ---- */
+      .mv-section {
+        padding: var(--space-16) 0;
+        background: var(--color-white);
+      }
+      .mv-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-8);
+        margin-top: var(--space-12);
+      }
+      .mv-card {
+        background: var(--color-black);
+        border-radius: var(--radius-2xl);
+        padding: var(--space-10);
+        position: relative;
+        overflow: hidden;
+      }
+      .mv-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: var(--color-orange);
+      }
+      .mv-card-label {
+        font-family: var(--font-heading);
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--color-orange);
+        margin-bottom: var(--space-4);
+      }
+      .mv-card-title {
+        font-family: var(--font-heading);
+        font-size: 1.5rem;
+        font-weight: 900;
+        color: var(--color-white);
+        margin-bottom: var(--space-5);
+        line-height: 1.2;
+      }
+      .mv-card-text {
+        color: rgba(255, 255, 255, 0.7);
+        line-height: 1.8;
+        font-size: 0.95rem;
+      }
+
+      /* ---- Propuesta de valor ---- */
+      .propuesta-section {
+        padding: var(--space-16) 0;
+        background: var(--color-gray-light);
+      }
+      .propuesta-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-12);
+        align-items: center;
+        margin-top: var(--space-10);
+      }
+      .propuesta-visual {
+        border-radius: var(--radius-2xl);
+        overflow: hidden;
+        position: relative;
+      }
+      .propuesta-visual img {
+        width: 100%;
+        height: 420px;
+        object-fit: cover;
+        display: block;
+      }
+      .propuesta-visual-badge {
+        position: absolute;
+        bottom: var(--space-5);
+        left: var(--space-5);
+        background: var(--color-orange);
+        color: var(--color-white);
+        font-family: var(--font-heading);
+        font-size: 0.75rem;
+        font-weight: 700;
+        padding: 10px 20px;
+        border-radius: var(--radius-full);
+      }
+      .propuesta-content .section-label {
+        margin-bottom: var(--space-3);
+      }
+      .propuesta-content .section-title {
+        text-align: left;
+        margin-bottom: var(--space-5);
+      }
+      .propuesta-content .propuesta-intro {
+        color: var(--color-gray);
+        line-height: 1.8;
+        margin-bottom: var(--space-6);
+      }
+      .diferenciadores {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-4);
+      }
+      .diferenciador {
+        display: flex;
+        gap: var(--space-4);
+        align-items: flex-start;
+      }
+      .diferenciador-num {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: var(--color-black);
+        color: var(--color-orange);
+        font-family: var(--font-heading);
+        font-size: 0.85rem;
+        font-weight: 900;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .diferenciador-body {
+      }
+      .diferenciador-title {
+        font-family: var(--font-heading);
+        font-size: 0.9rem;
+        font-weight: 800;
+        color: var(--color-black);
+        margin-bottom: 3px;
+      }
+      .diferenciador-text {
+        font-size: 0.85rem;
+        color: var(--color-gray);
+        line-height: 1.6;
+      }
+
+      /* ---- Pilares metodológicos ---- */
+      .pilares-met-section {
+        padding: var(--space-16) 0;
+        background: var(--color-black);
+      }
+      .pilares-met-section .section-label {
+        color: var(--color-orange);
+      }
+      .pilares-met-section .section-title {
+        color: var(--color-white);
+      }
+      .pilares-met-section .section-subtitle {
+        color: rgba(255, 255, 255, 0.55);
+      }
+      .pilares-met-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: var(--space-5);
+        margin-top: var(--space-10);
+      }
+      .pilar-met-card {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: var(--radius-xl);
+        padding: var(--space-6);
+        transition:
+          background 0.25s,
+          border-color 0.25s;
+      }
+      .pilar-met-card:hover {
+        background: rgba(255, 107, 53, 0.08);
+        border-color: rgba(255, 107, 53, 0.25);
+      }
+      .pilar-met-icon {
+        font-size: 2rem;
+        margin-bottom: var(--space-4);
+      }
+      .pilar-met-num {
+        font-family: var(--font-heading);
+        font-size: 0.65rem;
+        font-weight: 700;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: var(--color-orange);
+        margin-bottom: var(--space-2);
+      }
+      .pilar-met-title {
+        font-family: var(--font-heading);
+        font-size: 1rem;
+        font-weight: 800;
+        color: var(--color-white);
+        margin-bottom: var(--space-3);
+        line-height: 1.25;
+      }
+      .pilar-met-text {
+        font-size: 0.85rem;
+        color: rgba(255, 255, 255, 0.5);
+        line-height: 1.7;
+      }
+
+      /* ---- CTA ---- */
+      .nosotros-cta {
+        padding: var(--space-16) 0;
+        background: var(--color-orange);
+      }
+      .nosotros-cta .container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-8);
+      }
+      .nosotros-cta-title {
+        font-family: var(--font-heading);
+        font-size: clamp(1.4rem, 3vw, 2rem);
+        font-weight: 900;
+        color: var(--color-white);
+        line-height: 1.2;
+        margin-bottom: var(--space-2);
+      }
+      .nosotros-cta-sub {
+        color: rgba(255, 255, 255, 0.8);
+      }
+      .nosotros-cta-actions {
+        display: flex;
+        gap: var(--space-3);
+        flex-shrink: 0;
+      }
+      .btn-white {
+        background: var(--color-white);
+        color: var(--color-black);
+        font-family: var(--font-heading);
+        font-size: 0.85rem;
+        font-weight: 700;
+        padding: 14px 28px;
+        border-radius: var(--radius-full);
+        text-decoration: none;
+        transition: opacity 0.2s;
+        white-space: nowrap;
+      }
+      .btn-white:hover {
+        opacity: 0.88;
+      }
+      .btn-ghost-white {
+        background: transparent;
+        color: rgba(255, 255, 255, 0.8);
+        font-family: var(--font-heading);
+        font-size: 0.85rem;
+        font-weight: 600;
+        padding: 14px 28px;
+        border: 1.5px solid rgba(255, 255, 255, 0.4);
+        border-radius: var(--radius-full);
+        text-decoration: none;
+        transition:
+          border-color 0.2s,
+          color 0.2s;
+        white-space: nowrap;
+      }
+      .btn-ghost-white:hover {
+        border-color: var(--color-white);
+        color: var(--color-white);
+      }
+
+      /* Shared */
+      .section-header {
+        text-align: center;
+      }
+      .section-label {
+        font-family: var(--font-heading);
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--color-orange);
+        margin-bottom: var(--space-3);
+      }
+      .section-title {
+        font-family: var(--font-heading);
+        font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+        font-weight: 900;
+        color: var(--color-black);
+        line-height: 1.15;
+        margin-bottom: var(--space-4);
+      }
+      .section-subtitle {
+        font-size: 1.05rem;
+        color: var(--color-gray);
+        max-width: 520px;
+        margin: 0 auto;
+        line-height: 1.7;
+      }
+
+      /* Responsive */
+      @media (max-width: 1023px) {
+        .mv-grid {
+          grid-template-columns: 1fr;
+        }
+        .propuesta-grid {
+          grid-template-columns: 1fr;
+        }
+        .pilares-met-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .nosotros-cta .container {
+          flex-direction: column;
+          text-align: center;
+        }
+        .nosotros-cta-actions {
+          justify-content: center;
+        }
+      }
+      @media (max-width: 767px) {
+        .pilares-met-grid {
+          grid-template-columns: 1fr;
+        }
+        .nosotros-cta-actions {
+          flex-direction: column;
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ===================== HEADER ===================== -->
+    <header class="site-header" id="site-header">
+      <div class="header-inner container">
+        <a href="../index.html" class="site-logo"
+          ><img
+            src="../assets/images/logo/kairos-logo.webp"
+            alt="KAIROS"
+            style="height: 38px; width: auto"
+        /></a>
+        <nav class="primary-nav" aria-label="Navegación principal">
+          <ul class="nav-list" role="list">
+            <li>
+              <a href="../index.html" class="nav-link" data-page="inicio"
+                >Inicio</a
+              >
+            </li>
+            <li>
+              <a
+                href="nosotros.html"
+                class="nav-link active"
+                data-page="nosotros"
+                >Nosotros</a
+              >
+            </li>
+            <li>
+              <a href="programas.html" class="nav-link" data-page="programas"
+                >Programas</a
+              >
+            </li>
+            <li>
+              <a href="contacto.html" class="nav-link" data-page="contacto"
+                >Contacto</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <a href="contacto.html" class="btn btn--primary nav-cta"
+          >Lista de espera</a
+        >
+        <button
+          class="mobile-toggle"
+          aria-label="Abrir menú"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <span class="hamburger-line"></span
+          ><span class="hamburger-line"></span
+          ><span class="hamburger-line"></span>
+        </button>
+      </div>
+    </header>
+
+    <div class="drawer-overlay" id="drawer-overlay" aria-hidden="true"></div>
+    <nav
+      class="mobile-drawer"
+      id="mobile-drawer"
+      aria-label="Menú móvil"
+      aria-hidden="true"
+    >
+      <div class="drawer-header">
+        <a href="../index.html" class="site-logo"
+          ><img
+            src="../assets/images/logo/kairos-logo.webp"
+            alt="KAIROS"
+            style="height: 38px; width: auto"
+        /></a>
+        <button class="drawer-close" aria-label="Cerrar menú">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 16 16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+          >
+            <line x1="2" y1="2" x2="14" y2="14" />
+            <line x1="14" y1="2" x2="2" y2="14" />
+          </svg>
+        </button>
+      </div>
+      <ul class="drawer-nav" role="list">
+        <li>
+          <a href="../index.html" class="drawer-link" data-page="inicio">Inicio</a>
+        </li>
+        <li>
+          <a href="nosotros.html" class="drawer-link" data-page="nosotros"
+            >Nosotros</a
+          >
+        </li>
+        <li>
+          <a href="programas.html" class="drawer-link" data-page="programas"
+            >Programas</a
+          >
+        </li>
+        <li>
+          <a href="contacto.html" class="drawer-link" data-page="contacto"
+            >Contacto</a
+          >
+        </li>
+      </ul>
+      <div class="drawer-footer">
+        <a href="contacto.html" class="btn btn--primary"
+          >Únete a la lista de espera</a
+        >
+      </div>
+    </nav>
+
+    <!-- PAGE HERO -->
+    <section class="page-hero">
+      <div class="container">
+        <div class="page-hero-content">
+          <p class="page-hero-label">Quiénes somos</p>
+          <h1 class="page-hero-title">Nuestra historia<br />y propósito</h1>
+          <p class="page-hero-subtitle">
+            KAIROS nació de la convicción de que la defensa personal y el
+            bienestar no son lujos ni deportes de élite: son derechos de toda
+            persona.
+          </p>
+          <div class="page-hero-actions">
+            <a href="contacto.html" class="btn btn--primary"
+              >Únete a la lista de espera</a
+            >
+            <a href="programas.html" class="btn btn--outline-white"
+              >Ver programas</a
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MISIÓN Y VISIÓN -->
+    <section class="mv-section">
+      <div class="container">
+        <div class="section-header fade-up">
+          <p class="section-label">Nuestra razón de ser</p>
+          <h2 class="section-title">Misión y Visión</h2>
+          <p class="section-subtitle">
+            Las palabras que guían cada decisión que tomamos y cada programa que
+            diseñamos.
+          </p>
+        </div>
+        <div class="mv-grid">
+          <div class="mv-card fade-up">
+            <p class="mv-card-label">Misión</p>
+            <h3 class="mv-card-title">
+              Formamos personas seguras, equilibradas y empoderadas
+            </h3>
+            <p class="mv-card-text">
+              La Escuela de Defensa Personal y Bienestar forma personas seguras,
+              equilibradas y empoderadas a través de programas integrales que
+              combinan técnicas de defensa personal real, desarrollo del
+              bienestar mental y físico, y el fortalecimiento de la
+              autoconfianza; todo ello en un entorno de respeto, disciplina y
+              comunidad, donde cada individuo encuentra las herramientas para
+              vivir con mayor seguridad y plenitud.
+            </p>
+          </div>
+          <div class="mv-card fade-up">
+            <p class="mv-card-label">Visión 2030</p>
+            <h3 class="mv-card-title">
+              El centro líder e innovador de la región
+            </h3>
+            <p class="mv-card-text">
+              Para el año 2030, KAIROS será reconocida como el centro líder y
+              más innovador de defensa personal y bienestar integral en la
+              región, referente por la excelencia de su metodología, el impacto
+              transformador en sus estudiantes y su contribución activa a la
+              construcción de una sociedad más segura, saludable y consciente.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROPUESTA DE VALOR -->
+    <section class="propuesta-section">
+      <div class="container">
+        <div class="propuesta-grid">
+          <div class="propuesta-visual fade-up">
+            <img
+              src="../assets/images/nosotros/nosotros-diferente.webp"
+              alt="Lo que hace diferente a KAIROS"
+              loading="lazy"
+            />
+            <span class="propuesta-visual-badge"
+              >Diferente desde el diseño</span
+            >
+          </div>
+          <div class="propuesta-content fade-up">
+            <p class="section-label">Por qué KAIROS</p>
+            <h2 class="section-title">Lo que nos hace diferentes</h2>
+            <p class="propuesta-intro">
+              Hay muchos lugares donde puedes aprender defensa personal o hacer
+              ejercicio. KAIROS no es "uno más". Nació con un diseño pedagógico
+              claro, instructores especializados y una filosofía que integra lo
+              físico, lo mental y lo emocional.
+            </p>
+            <div class="diferenciadores">
+              <div class="diferenciador">
+                <div class="diferenciador-num">01</div>
+                <div class="diferenciador-body">
+                  <div class="diferenciador-title">
+                    Método integrado, no separado
+                  </div>
+                  <div class="diferenciador-text">
+                    Defensa personal + bienestar + acondicionamiento funcionan
+                    juntos, no como compartimentos independientes.
+                  </div>
+                </div>
+              </div>
+              <div class="diferenciador">
+                <div class="diferenciador-num">02</div>
+                <div class="diferenciador-body">
+                  <div class="diferenciador-title">
+                    Técnicas para la vida real
+                  </div>
+                  <div class="diferenciador-text">
+                    Sin rituales innecesarios. Todo lo que enseñamos tiene
+                    aplicación directa en situaciones cotidianas reales.
+                  </div>
+                </div>
+              </div>
+              <div class="diferenciador">
+                <div class="diferenciador-num">03</div>
+                <div class="diferenciador-body">
+                  <div class="diferenciador-title">
+                    Grupos pequeños, atención real
+                  </div>
+                  <div class="diferenciador-text">
+                    Máximo 12 personas por clase. Tu instructor te conoce,
+                    entiende tus limitaciones y diseña para ti.
+                  </div>
+                </div>
+              </div>
+              <div class="diferenciador">
+                <div class="diferenciador-num">04</div>
+                <div class="diferenciador-body">
+                  <div class="diferenciador-title">
+                    Base científica actualizada
+                  </div>
+                  <div class="diferenciador-text">
+                    Nuestros instructores se forman continuamente. Todo programa
+                    está respaldado por evidencia en psicología, kinesiología y
+                    seguridad personal.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 PILARES METODOLÓGICOS -->
+    <section class="pilares-met-section">
+      <div class="container">
+        <div class="section-header fade-up">
+          <p class="section-label">Metodología KAIROS</p>
+          <h2 class="section-title">Cuatro pilares. Un sistema.</h2>
+          <p class="section-subtitle">
+            Cada programa que diseñamos integra estos cuatro pilares. Ninguno
+            funciona solo: se potencian entre sí.
+          </p>
+        </div>
+        <div class="pilares-met-grid">
+          <div class="pilar-met-card fade-up">
+            <div class="pilar-met-icon">🥋</div>
+            <p class="pilar-met-num">Pilar 01</p>
+            <h3 class="pilar-met-title">Defensa Personal Real</h3>
+            <p class="pilar-met-text">
+              Técnicas de Krav Maga, Judo y conciencia situacional diseñadas
+              para funcionar en condiciones reales, no en competencias.
+              Accesibles para cualquier nivel de condición física.
+            </p>
+          </div>
+          <div class="pilar-met-card fade-up">
+            <div class="pilar-met-icon">💪</div>
+            <p class="pilar-met-num">Pilar 02</p>
+            <h3 class="pilar-met-title">Condición Física Funcional</h3>
+            <p class="pilar-met-text">
+              Fuerza, movilidad y resistencia entrenadas para la vida, no para
+              el espejo. Programas progresivos adaptados a cada persona, con
+              atención especial a la prevención de lesiones.
+            </p>
+          </div>
+          <div class="pilar-met-card fade-up">
+            <div class="pilar-met-icon">🧘</div>
+            <p class="pilar-met-num">Pilar 03</p>
+            <h3 class="pilar-met-title">Manejo del Estrés</h3>
+            <p class="pilar-met-text">
+              Mindfulness basado en evidencia (MBSR), regulación del sistema
+              nervioso y técnicas de respiración. Herramientas prácticas para el
+              día a día, no sesiones de meditación estéticas.
+            </p>
+          </div>
+          <div class="pilar-met-card fade-up">
+            <div class="pilar-met-icon">🧠</div>
+            <p class="pilar-met-num">Pilar 04</p>
+            <h3 class="pilar-met-title">Desarrollo de Autoconfianza</h3>
+            <p class="pilar-met-text">
+              Trabajo psicológico y corporal para construir seguridad real desde
+              adentro. La autoconfianza que surge de saber que puedes, no solo
+              de creerlo.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="nosotros-cta">
+      <div class="container">
+        <div class="fade-up">
+          <h2 class="nosotros-cta-title">
+            Sé parte de los<br />primeros estudiantes
+          </h2>
+          <p class="nosotros-cta-sub">
+            Regístrate en la lista de espera y obtén beneficios exclusivos de
+            lanzamiento.
+          </p>
+        </div>
+        <div class="nosotros-cta-actions fade-up">
+          <a href="contacto.html" class="btn-white"
+            >Únete a la lista de espera</a
+          >
+          <a href="programas.html" class="btn-ghost-white">Ver programas</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="../index.html" class="site-logo footer-logo"
+              ><img
+                src="../assets/images/logo/kairos-logo.webp"
+                alt="KAIROS"
+                style="height: 38px; width: auto"
+            /></a>
+            <p class="footer-tagline">
+              Entrena tu fuerza,<br />libera tu potencial.
+            </p>
+            <p class="footer-launch-note">
+              <span
+                style="
+                  display: inline-block;
+                  width: 8px;
+                  height: 8px;
+                  border-radius: 50%;
+                  background: var(--color-orange);
+                  margin-right: 6px;
+                  vertical-align: middle;
+                "
+              ></span>
+              Lanzamiento: 1er semestre 2027
+            </p>
+            <div class="footer-social">
+              <a href="#" class="social-link" aria-label="Instagram"
+                ><svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <rect x="2" y="2" width="20" height="20" rx="5" />
+                  <circle cx="12" cy="12" r="4" />
+                  <circle
+                    cx="17.5"
+                    cy="6.5"
+                    r="1"
+                    fill="currentColor"
+                    stroke="none"
+                  /></svg
+              ></a>
+              <a href="#" class="social-link" aria-label="Facebook"
+                ><svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path
+                    d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"
+                  /></svg
+              ></a>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h3 class="footer-col-title">Páginas</h3>
+            <ul class="footer-links">
+              <li><a href="../index.html">Inicio</a></li>
+              <li><a href="nosotros.html">Nosotros</a></li>
+              <li><a href="programas.html">Programas</a></li>
+              <li><a href="contacto.html">Contacto</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3 class="footer-col-title">Programas</h3>
+            <ul class="footer-links">
+              <li><a href="programas.html">Defensa Personal</a></li>
+              <li><a href="programas.html">Manejo del Estrés</a></li>
+              <li><a href="programas.html">Acondicionamiento</a></li>
+              <li><a href="programas.html">Autoconfianza</a></li>
+              <li><a href="programas.html">Corporativo</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3 class="footer-col-title">Contacto</h3>
+            <ul class="footer-links footer-contact-list">
+              <li>
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path
+                    d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
+                  />
+                  <polyline points="22,6 12,13 2,6" /></svg
+                ><a href="mailto:info@kairos.com.co">info@kairos.com.co</a>
+              </li>
+            </ul>
+            <div class="footer-newsletter">
+              <p class="footer-newsletter-label">
+                Notificaciones de lanzamiento
+              </p>
+              <form class="footer-newsletter-form" id="footerNL" novalidate>
+                <input
+                  type="email"
+                  placeholder="tu@email.com"
+                  aria-label="Email newsletter"
+                  required
+                />
+                <button type="submit" aria-label="Suscribirse">→</button>
+              </form>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p class="footer-copy">
+            © 2026 KAIROS – Escuela de Defensa Personal y Bienestar. Todos los
+            derechos reservados.
+          </p>
+          <div class="footer-legal">
+            <a href="#">Política de privacidad</a
+            ><a href="#">Términos de uso</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="../assets/js/navigation.js"></script>
+    <script src="../assets/js/main.js"></script>
+    <script>
+      document
+        .getElementById("footerNL")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          const email = this.querySelector('input[type="email"]').value.trim();
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            if (window.showToast) window.showToast("Correo inválido.", "error");
+            return;
+          }
+          if (window.showToast)
+            window.showToast(
+              "¡Suscrito! Te notificamos en el lanzamiento.",
+              "success",
+            );
+          this.reset();
+        });
+    </script>
+  </body>
+</html>
